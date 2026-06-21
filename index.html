@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mari Pauladas – Wikipédia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, Georgia, serif;
+      font-size: 14px;
+      color: #202122;
+      background: #fff;
+    }
+
+    a { color: #0645ad; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid #a2a9b1;
+      background: #fff;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-text { font-size: 18px; font-family: Georgia, serif; }
+    .logo-sub { font-size: 10px; color: #54595d; font-family: sans-serif; }
+    .topbar-icons {
+      margin-left: auto;
+      display: flex;
+      gap: 16px;
+      color: #54595d;
+      font-size: 20px;
+    }
+
+    /* SEARCH */
+    .search-row {
+      display: flex;
+      padding: 8px 12px;
+      gap: 6px;
+      border-bottom: 1px solid #a2a9b1;
+      background: #f8f9fa;
+    }
+    .search-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid #a2a9b1;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .search-row button {
+      padding: 7px 14px;
+      background: #fff;
+      border: 1px solid #a2a9b1;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* TABS */
+    .page-tabs {
+      display: flex;
+      font-family: sans-serif;
+      font-size: 12px;
+      border-bottom: 1px solid #a2a9b1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .page-tabs::-webkit-scrollbar { display: none; }
+    .page-tabs a {
+      padding: 8px 14px;
+      color: #0645ad;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .page-tabs a.active {
+      border-bottom: 2px solid #0645ad;
+      color: #202122;
+      font-weight: 500;
+    }
+
+    /* CONTENT */
+    .content { padding: 12px 14px; }
+
+    h1.page-title {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: normal;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    /* NOTICE */
+    .notice {
+      border-left: 3px solid #f0c040;
+      background: #fafafa;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-family: sans-serif;
+      line-height: 1.5;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* TOC */
+    .toc {
+      border: 1px solid #a2a9b1;
+      background: #f8f9fa;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-family: sans-serif;
+      border-radius: 2px;
+    }
+    .toc-title { font-weight: bold; margin-bottom: 8px; }
+    .toc ul { list-style: none; padding: 0; }
+    .toc ul li { padding: 3px 0; }
+    .toc ul ul { padding-left: 16px; margin-top: 2px; }
+
+    /* INFOBOX — full width on mobile */
+    .infobox {
+      border: 1px solid #a2a9b1;
+      background: #f8f9fa;
+      font-size: 12px;
+      font-family: sans-serif;
+      margin-bottom: 14px;
+      border-radius: 2px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .infobox-title {
+      background: #cee0f2;
+      text-align: center;
+      font-weight: bold;
+      padding: 6px;
+      font-size: 13px;
+    }
+    .infobox img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+    }
+    .infobox-caption {
+      text-align: center;
+      font-size: 11px;
+      padding: 4px;
+      color: #54595d;
+    }
+    .infobox-role {
+      background: #cee0f2;
+      text-align: center;
+      font-weight: bold;
+      padding: 5px;
+      font-size: 12px;
+    }
+    .infobox table { width: 100%; border-collapse: collapse; }
+    .infobox td {
+      padding: 5px 8px;
+      vertical-align: top;
+      border-top: 1px solid #eaecf0;
+      font-size: 12px;
+    }
+    .infobox td:first-child { font-weight: bold; width: 38%; white-space: nowrap; }
+
+    /* ARTICLE */
+    .article-text p {
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    h2.section {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: normal;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 4px;
+      margin: 22px 0 12px;
+    }
+
+    /* BEETHOVEN BOX — smaller float on mobile */
+    .beethoven-box {
+      float: right;
+      clear: right;
+      margin: 0 0 12px 12px;
+      border: 1px solid #a2a9b1;
+      background: #f8f9fa;
+      font-size: 11px;
+      font-family: sans-serif;
+      width: 130px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .beethoven-box img { width: 100%; display: block; }
+    .beethoven-box-caption { padding: 5px; text-align: center; color: #54595d; }
+
+    .clearfix::after { content: ''; display: table; clear: both; }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 24px;
+      padding: 12px 14px;
+      border-top: 1px solid #a2a9b1;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #54595d;
+      text-align: center;
+    }
+    .footer a { color: #0645ad; }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid #a2a9b1;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #54595d;
+    }
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #54595d;
+      text-decoration: none;
+    }
+    .bottom-nav .icon { font-size: 20px; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <div class="logo-text">Wikipédia</div>
+    <div class="logo-sub">A enciclopédia livre</div>
+  </div>
+  <div class="topbar-icons">
+    <span>🔍</span>
+    <span>☰</span>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-row">
+  <input type="text" placeholder="Pesquisar na Wikipédia" />
+  <button>Buscar</button>
+</div>
+
+<!-- TABS -->
+<div class="page-tabs">
+  <a href="#" class="active">Artigo</a>
+  <a href="#">Discussão</a>
+  <a href="#">Ler</a>
+  <a href="#">Histórico</a>
+  <a href="#">Ferramentas</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <h1 class="page-title">Mari Pauladas</h1>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <strong>★</strong> Este artigo foi proposto para <a href="#">destaque</a>. Um artigo destacado deve representar o melhor da <a href="#">Wikipédia em português</a>. Caso você seja <a href="#">autoconfirmado estendido</a>, poderá dar sua opinião na <a href="#">página apropriada</a>.
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Conteúdos</div>
+    <ul>
+      <li>1. <a href="#">Primeiros anos</a></li>
+      <li>2. <a href="#">Identidade e autoconhecimento</a></li>
+      <li>3. <a href="#">Personalidade</a>
+        <ul>
+          <li><a href="#">Vida emocional</a></li>
+          <li><a href="#">Relações interpessoais</a></li>
+        </ul>
+      </li>
+      <li>4. <a href="#">Interesses e cultura pop</a>
+        <ul>
+          <li><a href="#">Animes e mangás</a></li>
+          <li><a href="#">Música</a></li>
+          <li><a href="#">Jogos e animações</a></li>
+          <li><a href="#">Criadores de conteúdo</a></li>
+        </ul>
+      </li>
+      <li>5. <a href="#">Cosplay</a></li>
+      <li>6. <a href="#">Colecionáveis</a></li>
+      <li>7. <a href="#">Características pessoais</a>
+        <ul>
+          <li><a href="#">Gostos e peculiaridades</a></li>
+          <li><a href="#">Beethoven</a></li>
+        </ul>
+      </li>
+      <li>8. <a href="#">Considerações do autor</a></li>
+      <li><a href="#">Referências</a></li>
+    </ul>
+  </div>
+
+  <!-- INFOBOX -->
+  <div class="infobox">
+    <div class="infobox-title">Mari Pauladas</div>
+    <img src="img/G0WbjtYXMAAZeMk.jpg" alt="Mari Pauladas" onerror="this.style.display='none'" />
+    <div class="infobox-caption">Mari em 2026</div>
+    <div class="infobox-role">Cosplayer • Colecionadora • Leitora</div>
+    <table>
+      <tr>
+        <td>Nascimento</td>
+        <td>16 de março de 2007<br>Rio de Janeiro, Brasil</td>
+      </tr>
+      <tr>
+        <td>Residência</td>
+        <td>Goiânia, Goiás</td>
+      </tr>
+      <tr>
+        <td>Identidade</td>
+        <td>Não binária, panssexual</td>
+      </tr>
+      <tr>
+        <td>Cosplay</td>
+        <td><a href="#">@maahcos</a></td>
+      </tr>
+      <tr>
+        <td>Cor favorita</td>
+        <td>Vermelho</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ARTICLE TEXT -->
+  <div class="article-text clearfix">
+
+    <p>
+      <b>Mari</b> (<a href="#">Rio de Janeiro</a>, <a href="#">16 de março</a> de <a href="#">2007</a>) é uma <a href="#">cosplayer</a> brasileira, colecionadora, leitora e entusiasta da <a href="#">cultura pop</a> conhecida por sua criatividade, autenticidade e pela forma como transforma seus interesses em parte central de sua identidade. Nascida na cidade do <a href="#">Rio de Janeiro</a>, onde passou parte da infância, desenvolveu desde cedo uma forte ligação com a arte, a imaginação e diferentes formas de expressão. Mesmo após sua mudança para <a href="#">Goiânia</a>, manteve um vínculo afetivo profundo com sua cidade natal.
+    </p>
+
+    <p>
+      Ao longo de sua vida, Mari enfrentou desafios importantes que contribuíram para a formação de sua personalidade. A adaptação a uma nova cidade e o período escolar foram marcados por experiências difíceis, incluindo situações de <a href="#">bullying</a>. Ainda assim, destacou-se por manter sua autenticidade, recusando-se a abrir mão de seus gostos ou modificar sua forma de ser para se adequar a expectativas externas.
+    </p>
+
+    <p>
+      Seu processo de <a href="#">autoconhecimento</a> incluiu a compreensão de sua identidade como pessoa <a href="#">não binária</a> e <a href="#">panssexual</a>. Esse entendimento foi influenciado, em parte, pelo contato com <a href="#">criadores de conteúdo</a> que acompanhava há anos, especialmente o artista <a href="#">Linkdozap</a>. Ao observar sua vivência e expressão de identidade, Mari encontrou referências que a ajudaram a compreender sentimentos que antes não conseguia nomear.
+    </p>
+
+    <p>
+      Há em Mari uma tendência constante de questionar e diminuir a própria validade emocional, como se seus sentimentos precisassem sempre passar por uma espécie de aprovação antes de serem aceitos como legítimos. Ela oscila entre <a href="#">intensidade emocional</a> e a tentativa de racionalizar o que sente, o que faz com que expressar vulnerabilidade se torne, muitas vezes, um processo interno complexo.
+    </p>
+
+    <p>
+      Apesar disso, há nela uma força que não se expressa de maneira evidente ou grandiosa, mas sim de forma contínua e persistente. Mari permanece mesmo quando duvida de si, continua mesmo quando se sente insegura e insiste mesmo quando seria mais fácil se afastar. Sua sensibilidade e sua resistência coexistem, criando uma personalidade marcada tanto pela profundidade emocional quanto pela capacidade de seguir adiante.
+    </p>
+
+    <p>
+      Apesar das dificuldades ao longo da vida, Mari é frequentemente descrita por pessoas próximas como alguém que mantém uma postura acolhedora e atenta ao bem-estar dos outros. Mesmo em momentos pessoais desafiadores, costuma priorizar o conforto de quem está ao seu redor.
+    </p>
+
+    <p>
+      Seus interesses são amplos e profundamente conectados ao universo da <a href="#">cultura pop</a>. Entre seus <a href="#">animes</a> favoritos estão <a href="#">Hunter × Hunter</a> e <a href="#">Neon Genesis Evangelion</a>. Seu personagem favorito em One Piece é o <a href="#">Sanji</a>, mesmo que ela tenha ficado um tempo fingindo ser o Luffy para estressar o Verdadeiro Luffy Goiano. Ela também demonstra grande apreço por personagens como <a href="#">Asuka</a>, <a href="#">Neferpitou</a> e <a href="#">Donquixote Doflamingo</a>.
+    </p>
+
+    <p>
+      Mari acompanha diferentes áreas da <a href="#">cultura pop asiática</a> de maneira constante e dedicada. Na música, é fã do grupo <a href="#">sul-coreano</a> <a href="#">Stray Kids</a>, tendo como integrantes favoritos <a href="#">Changbin</a> e <a href="#">Han</a>. Em paralelo, também é admiradora do grupo <a href="#">BTS</a>, do qual aprecia especialmente os membros <a href="#">V</a>, <a href="#">RM</a> e <a href="#">Suga</a>.
+    </p>
+
+    <p>
+      Além disso, acompanha há anos o trabalho de <a href="#">Gemaplys</a> e demonstra grande admiração pelo canal <a href="#">Mundo Torajo</a>. No universo dos <a href="#">jogos</a> e <a href="#">animações</a>, demonstra forte ligação com <a href="#">Sonic the Hedgehog</a>, tendo como personagens favoritos <a href="#">Sonic</a>, <a href="#">Shadow</a>, <a href="#">Silver</a>, <a href="#">Rouge</a> e <a href="#">Knuckles</a>.
+    </p>
+
+    <p>
+      Mari também possui uma relação intensa com <a href="#">colecionáveis</a> e itens de cultura pop. Sua coleção inclui bonecos, figuras e pelúcias, especialmente de artistas e personagens que admira, além de uma extensa quantidade de <a href="#">mangás</a> e livros.
+    </p>
+
+    <p>
+      O <a href="#">cosplay</a> é uma das formas mais importantes de expressão pessoal em sua vida. Por meio da conta <a href="#">@maahcos</a>, com quase mil seguidores, compartilha suas caracterizações e demonstra sua criatividade na construção de personagens.
+    </p>
+
+    <div class="beethoven-box">
+      <img src="img/IMG_20260620_215656_141.jpg" alt="Beethoven" onerror="this.style.display='none'" />
+      <div class="beethoven-box-caption">Beethoven: ele late muito mas é fofo</div>
+    </div>
+
+    <p>
+      Entre suas características mais conhecidas estão seus gostos e peculiaridades cotidianas. É extremamente friorenta, sentindo temperaturas baixas com facilidade incomum, e ao mesmo tempo é reconhecida por sua forte admiração por <a href="#">piscinas</a>. Sua cor favorita é o <a href="#">vermelho</a>, e suas bebidas preferidas incluem <a href="#">ice de maracujá</a> e <a href="#">chá de hortelã</a> com mel. Também é muito próxima de seu cachorro <a href="#">Beethoven</a>, com quem mantém uma relação de forte afeto.
+    </p>
+
+    <p>
+      Mesmo diante de experiências difíceis, Mari é frequentemente lembrada por sua capacidade de seguir em frente sem abrir mão de sua essência. Sua personalidade combina sensibilidade, criatividade e uma postura constante de cuidado com os outros.
+    </p>
+
+  </div>
+
+  <!-- SEÇÃO: Considerações do autor -->
+  <h2 class="section">Considerações do autor</h2>
+
+  <div class="article-text">
+
+    <p>
+      Conheci a <a href="#">Mari</a> em <a href="#">2026</a> e, em pouco tempo, ela acabou se tornando uma das presenças mais importantes da minha vida. Não foi algo barulhento ou repentino, foi algo que simplesmente foi se construindo aos poucos, de um jeito que mudou a forma como eu enxergo muitas coisas. Ela me fez olhar pra mim mesmo com mais honestidade, me fez perceber padrões que eu ignorava e me deu, mesmo sem perceber, um tipo de espelho que eu não tinha antes.
+    </p>
+
+    <p>
+      A <a href="#">Mari</a> teve um impacto direto na forma como eu me comporto no <a href="#">dia a dia</a>. Eu passei a tentar entender melhor meus hábitos, minhas reações e até a forma como eu trato as pessoas. Aos poucos, isso acabou refletindo na minha vida de um jeito mais amplo. Eu me reaproximei da minha <a href="#">família</a> e comecei a dar mais valor para coisas que antes eu deixava passar. Ela me ajudou a entender que <a href="#">sentimentos</a> não são exageros, não são bobagens e não são algo que deve ser ignorado.
+    </p>
+
+    <p>
+      <a href="#">Mari</a> é uma das pessoas de quem eu mais tenho orgulho nesse mundo, mesmo com todos os problemas e dificuldades que ela já enfrentou. Existe algo na forma como ela continua seguindo em frente que é difícil de não admirar. Ela não precisa de perfeição, não precisa de facilidade, e ainda assim segue tentando ser ela mesma em um mundo que muitas vezes tenta encaixar todo mundo em moldes que não fazem sentido.
+    </p>
+
+    <p>
+      O orgulho que eu sinto dela não vem de coisas grandiosas ou de <a href="#">conquistas</a> externas, mas da forma como ela lida com a própria vida. De como ela continua sendo <a href="#">autêntica</a>, de como ela preserva quem é mesmo quando seria mais fácil mudar, e de como ela mantém uma <a href="#">sensibilidade</a> que, em vez de diminuir quem ela é, só torna tudo mais verdadeiro.
+    </p>
+
+    <p>
+      Ela sabe que eu gosto dela de forma <a href="#">romântica</a>, e isso já foi conversado entre nós. Recentemente nós acabamos nos afastando por motivos que, olhando com mais calma agora, foram em grande parte erros meus e atitudes impensadas. Eu reconheço isso com clareza. Eu não quero fingir que foi pequeno ou simples, porque não foi, mas eu quero deixar claro que eu estou tentando mudar. Estou tentando ser uma pessoa melhor para ela e também para mim mesmo.
+    </p>
+
+    <p>
+      O que eu sinto pela <a href="#">Mari</a> não é algo que se limita a uma definição única. Não é só sobre gostar <a href="#">romanticamente</a>, embora isso exista, mas também sobre <a href="#">admiração</a>, <a href="#">cuidado</a> e um respeito profundo por quem ela é.
+    </p>
+
+    <p>
+      E mesmo que um dia não exista mais a possibilidade de algo <a href="#">romântico</a> entre nós, isso não muda o que ela representa pra mim. Eu ainda quero que ela continue na minha vida, de um jeito saudável, leve e verdadeiro. Como <a href="#">amiga</a>, como alguém importante, como uma pessoa que eu quero ver bem e feliz.
+    </p>
+
+    <p>
+      A <a href="#">Mari</a> é alguém que, mesmo sem tentar, me ensinou muito. Me ensinou sobre <a href="#">paciência</a>, sobre olhar mais para dentro, sobre <a href="#">responsabilidade emocional</a> e sobre o valor de ser verdadeiro com o que a gente sente.
+    </p>
+
+    <p>
+      No fim, tudo o que eu quero é simples e ao mesmo tempo muito grande. Eu quero ser alguém que faz bem pra vida dela, que respeita o <a href="#">espaço</a> dela, que reconhece erros e aprende com eles. E principalmente, eu quero que ela saiba que, independente de qualquer coisa, ela foi e continua sendo alguém extremamente importante pra mim.
+    </p>
+
+  </div>
+
+  <div class="footer">
+    Esta página foi editada pela última vez em 20 de junho de 2026.<br>
+    <a href="#">Política de privacidade</a> · <a href="#">Sobre a Wikipédia</a> · <a href="#">Avisos gerais</a>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="#">
+    <span class="icon">🏠</span>
+    <span>Início</span>
+  </a>
+  <a href="#">
+    <span class="icon">🔍</span>
+    <span>Busca</span>
+  </a>
+  <a href="#">
+    <span class="icon">📖</span>
+    <span>Aleatório</span>
+  </a>
+  <a href="#">
+    <span class="icon">☆</span>
+    <span>Salvar</span>
+  </a>
+  <a href="#">
+    <span class="icon">👤</span>
+    <span>Conta</span>
+  </a>
+</div>
+
+</body>
+</html>
